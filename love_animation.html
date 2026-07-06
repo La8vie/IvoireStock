@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECG - Battement Cœur</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .ecg-container {
+            position: relative;
+            width: 800px;
+            height: 300px;
+            background: #ffffff;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .ecg-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #ff0000;
+            transform: translateY(-50%);
+            opacity: 0.2;
+        }
+
+        .ecg-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            stroke: #ff0000;
+            stroke-width: 3;
+            fill: none;
+            animation: ecg 4s linear 15;
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+        }
+
+        @keyframes ecg {
+            0% {
+                stroke-dashoffset: 2000;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .heart-rate {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #ff0000;
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .background-heart {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 250px;
+            color: #ffcccc;
+            opacity: 0;
+            z-index: 1;
+            animation: none;
+        }
+
+        .background-heart.show {
+            animation: heartAppear 0.5s ease-out forwards;
+        }
+
+        @keyframes heartAppear {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.4;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+        }
+
+        .center-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            z-index: 20;
+        }
+
+        .center-heart.show {
+            animation: centerHeartAppear 0.8s ease-out forwards;
+        }
+
+        @keyframes centerHeartAppear {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .love-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #ff0000;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            z-index: 25;
+            opacity: 0;
+            letter-spacing: 4px;
+        }
+
+        .love-text.show {
+            animation: loveTextAppear 1s ease-out forwards;
+        }
+
+        @keyframes loveTextAppear {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .firework {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        .firework.explode {
+            animation: fireworkExplode 1s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-heart">❤️</div>
+    
+    <div class="ecg-container">
+        <div class="ecg-line"></div>
+        <div class="heart-rate">72 BPM</div>
+        
+        <div class="center-heart">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+                <path d="M50 85 C 50 85, 20 60, 20 40 C 20 25, 35 15, 50 30 C 65 15, 80 25, 80 40 C 80 60, 50 85, 50 85 Z" 
+                      fill="#ffcccc" 
+                      stroke="#ff0000" 
+                      stroke-width="2"/>
+            </svg>
+        </div>
+        
+        <div class="love-text">I LOVE YOU</div>
+        
+        <svg width="800" height="300" viewBox="0 0 800 300">
+            <path class="ecg-wave" 
+                  id="ecgPath"
+                  d="M0,150 
+                     L50,150 
+                     L60,150 
+                     L70,140 
+                     L80,160 
+                     L90,120 
+                     L100,180 
+                     L110,100 
+                     L120,200 
+                     L130,150 
+                     L140,150 
+                     L150,150 
+                     L200,150 
+                     L210,150 
+                     L220,140 
+                     L230,160 
+                     L240,120 
+                     L250,180 
+                     L260,100 
+                     L270,200 
+                     L280,150 
+                     L290,150 
+                     L300,150 
+                     L350,150 
+                     L360,150 
+                     L370,140 
+                     L380,160 
+                     L390,120 
+                     L400,180 
+                     L410,100 
+                     L420,200 
+                     L430,150 
+                     L440,150 
+                     L450,150 
+                     L500,150 
+                     L510,150 
+                     L520,140 
+                     L530,160 
+                     L540,120 
+                     L550,180 
+                     L560,100 
+                     L570,200 
+                     L580,150 
+                     L590,150 
+                     L600,150 
+                     L650,150 
+                     L660,150 
+                     L670,140 
+                     L680,160 
+                     L690,120 
+                     L700,180 
+                     L710,100 
+                     L720,200 
+                     L730,150 
+                     L740,150 
+                     L750,150 
+                     L800,150"/>
+        </svg>
+    </div>
+
+    <script>
+        const ecgWave = document.getElementById('ecgPath');
+        const backgroundHeart = document.querySelector('.background-heart');
+        const centerHeart = document.querySelector('.center-heart');
+        const loveText = document.querySelector('.love-text');
+        
+        let lastTrigger = 0;
+        const triggerInterval = 4000; // 4 secondes entre chaque déclenchement
+
+        function createFireworks() {
+            const colors = ['#ff0000', '#ff6666', '#ffcccc', '#cc0000', '#ff9999'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            // Points pour former "I LOVE YOU"
+            const textPoints = [
+                // I
+                {x: -180, y: -20}, {x: -180, y: -10}, {x: -180, y: 0}, {x: -180, y: 10}, {x: -180, y: 20},
+                {x: -185, y: -25}, {x: -175, y: -25}, {x: -185, y: 25}, {x: -175, y: 25},
+                // L
+                {x: -140, y: -25}, {x: -140, y: -15}, {x: -140, y: -5}, {x: -140, y: 5}, {x: -140, y: 15}, {x: -140, y: 25},
+                {x: -135, y: 25}, {x: -125, y: 25}, {x: -115, y: 25},
+                // O
+                {x: -80, y: -25}, {x: -70, y: -25}, {x: -60, y: -25},
+                {x: -90, y: -15}, {x: -50, y: -15},
+                {x: -90, y: 0}, {x: -50, y: 0},
+                {x: -90, y: 15}, {x: -50, y: 15},
+                {x: -80, y: 25}, {x: -70, y: 25}, {x: -60, y: 25},
+                // V
+                {x: -30, y: -25}, {x: -20, y: -15}, {x: -10, y: -5}, {x: 0, y: 5}, {x: 10, y: 15}, {x: 20, y: 25},
+                {x: 30, y: -25}, {x: 25, y: -15}, {x: 20, y: -5}, {x: 15, y: 5}, {x: 10, y: 15}, {x: 5, y: 25},
+                // E
+                {x: 50, y: -25}, {x: 60, y: -25}, {x: 70, y: -25}, {x: 80, y: -25},
+                {x: 50, y: -15}, {x: 70, y: -15},
+                {x: 50, y: 0}, {x: 75, y: 0},
+                {x: 50, y: 15}, {x: 70, y: 15},
+                {x: 50, y: 25}, {x: 60, y: 25}, {x: 70, y: 25}, {x: 80, y: 25},
+                // Y
+                {x: 110, y: -25}, {x: 120, y: -15}, {x: 130, y: -5}, {x: 140, y: 5},
+                {x: 150, y: -25}, {x: 145, y: -15}, {x: 140, y: -5}, {x: 135, y: 5},
+                {x: 130, y: 15}, {x: 130, y: 25},
+                // O
+                {x: 180, y: -25}, {x: 190, y: -25}, {x: 200, y: -25},
+                {x: 170, y: -15}, {x: 210, y: -15},
+                {x: 170, y: 0}, {x: 210, y: 0},
+                {x: 170, y: 15}, {x: 210, y: 15},
+                {x: 180, y: 25}, {x: 190, y: 25}, {x: 200, y: 25},
+                // U
+                {x: 240, y: -25}, {x: 240, y: -15}, {x: 240, y: -5}, {x: 240, y: 5}, {x: 240, y: 15},
+                {x: 245, y: 25}, {x: 255, y: 25}, {x: 265, y: 25}, {x: 275, y: 25},
+                {x: 280, y: -25}, {x: 280, y: -15}, {x: 280, y: -5}, {x: 280, y: 5}, {x: 280, y: 15},
+            ];
+            
+            textPoints.forEach((point, index) => {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.left = centerX + 'px';
+                firework.style.top = centerY + 'px';
+                
+                firework.style.setProperty('--tx', point.x + 'px');
+                firework.style.setProperty('--ty', point.y + 'px');
+                
+                document.body.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.classList.add('explode');
+                }, 10 + index * 20);
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 2000);
+            });
+        }
+
+        function triggerHeartAnimation() {
+            const now = Date.now();
+            if (now - lastTrigger < triggerInterval) return;
+            
+            lastTrigger = now;
+            
+            // Afficher le cœur d'arrière-plan
+            backgroundHeart.classList.remove('show');
+            void backgroundHeart.offsetWidth; // Force reflow
+            backgroundHeart.classList.add('show');
+            
+            // Afficher le cœur central après un court délai
+            setTimeout(() => {
+                centerHeart.classList.remove('show');
+                void centerHeart.offsetWidth;
+                centerHeart.classList.add('show');
+            }, 300);
+            
+            // Afficher le texte "I LOVE YOU"
+            setTimeout(() => {
+                loveText.classList.remove('show');
+                void loveText.offsetWidth;
+                loveText.classList.add('show');
+            }, 400);
+            
+            // Déclencher les feux d'artifice
+            setTimeout(() => {
+                createFireworks();
+            }, 500);
+            
+            // Cacher les éléments après l'animation
+            setTimeout(() => {
+                backgroundHeart.classList.remove('show');
+                centerHeart.classList.remove('show');
+                loveText.classList.remove('show');
+            }, 1500);
+        }
+
+        // Surveiller l'animation ECG pour détecter quand elle passe au milieu
+        setInterval(() => {
+            const currentTime = Date.now();
+            const animationProgress = (currentTime % 4000) / 4000;
+            
+            // Le milieu de l'écran correspond à environ 50% de l'animation
+            if (animationProgress > 0.48 && animationProgress < 0.52) {
+                triggerHeartAnimation();
+            }
+        }, 50);
+    </script>
+</body>
+</html>
